@@ -271,5 +271,18 @@
     "readTime": "6 دقائق",
     "date": "2026-11-29",
     "hasEn": true
+  },
+  {
+    "id": "g-it-cv-guide",
+    "slug": "it-cv-guide",
+    "title": "سيرة ذاتية مبرمج ومطور برمجيات: دليل عملي لنيل الوظيفة",
+    "titleEn": "Software Developer Resume: A Practical Guide to Landing the Job",
+    "summary": "تعرف إلى طريقة كتابة سيرة ذاتية مبرمج ومطور برمجيات تبرز مهاراتك ومشاريعك وخبراتك، مع نصائح عملية ونموذج يساعدك على التقديم بثقة.",
+    "summaryEn": "Learn how to write a software developer resume that highlights your skills, projects, and experience, with practical tips and a sample to apply confidently.",
+    "category": "السير الذاتية التقنية",
+    "categoryEn": "Technology Resumes",
+    "readTime": "6 دقائق",
+    "date": "2026-11-30",
+    "hasEn": true
   }
 ]
