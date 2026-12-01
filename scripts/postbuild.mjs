@@ -173,6 +173,17 @@ const { renderPage } = await import(`${pathToFileURL(ssrFile).href}?v=${Date.now
 fs.rmSync(ssrFile, { force: true });
 
 const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+/** صفحات القوائم والصفحات التعريفية: بيانات منظمة بسيطة من عنوان الصفحة ووصفها. */
+const PAGE_TYPES = [[/\/about$/, "AboutPage"], [/\/contact$/, "ContactPage"], [/\/(blog|categories)$/, "CollectionPage"]];
+const pageLd = (r, siteName) => ({
+  "@context": "https://schema.org",
+  "@type": PAGE_TYPES.find(([re]) => re.test(r.path))?.[1] || "WebPage",
+  name: r.title,
+  description: r.description,
+  url: urlOf(r.path),
+  inLanguage: r.lang,
+  isPartOf: { "@type": "WebSite", name: siteName, url: `${SITE_URL}/` },
+});
 const jsonLd = (r) => {
   const name = r.lang === "en" ? config.siteNameEn : config.siteNameAr;
   const alternateName = r.lang === "en" ? config.siteNameAr : config.siteNameEn;
@@ -204,7 +215,7 @@ const jsonLd = (r) => {
     });
   if (r.article)
     return articleJsonLd(r.article, SITE_URL, config.siteNameAr, SITE_URL + config.ogImage, r.articleLang).map(ldScript).join("");
-  return "";
+  return ldScript(pageLd(r, name));
 };
 const allArticles = routes.filter((r) => r.article && r.articleLang === "ar").map((r) => r.article);
 const enArticles = routes.filter((r) => r.article && r.articleLang === "en").map((r) => r.article);
@@ -254,7 +265,7 @@ function render(r, { noindex = false } = {}) {
     <meta name="twitter:title" content="${esc(r.title)}" />
     <meta name="twitter:description" content="${esc(r.description)}" />
     <meta name="twitter:image" content="${esc(image)}" />
-    ${jsonLd(r)}`;
+    ${noindex ? "" : jsonLd(r)}`;
   // روابط الصفحات العامة + أحدث 40 مقالاً فقط (حتى لا يكبر كل ملف HTML مع زيادة المقالات)
   const links = [
     ...routes.filter((x) => !x.article && !x.noindex && x.lang === r.lang),
