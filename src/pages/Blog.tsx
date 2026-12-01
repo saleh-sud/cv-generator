@@ -195,6 +195,21 @@ export default function Blog({
               <div key={i}>
                 {b.type === "h2" ? (
                   <h2 id={b.id} className="text-xl md:text-2xl font-extrabold text-slate-900 mt-8 mb-3 scroll-mt-24">{b.text}</h2>
+                ) : b.type === "table" ? (
+                  <div className="overflow-x-auto my-4">
+                    <table className="w-full text-sm border-collapse">
+                      <tbody>
+                        {b.rows.map((row, r) => (
+                          <tr key={r} className={r === 0 ? "bg-slate-50 font-bold" : ""}>
+                            {row.map((c, j) => {
+                              const Cell = r === 0 ? "th" : "td";
+                              return <Cell key={j} className="border border-slate-200 px-3 py-2 text-start" dangerouslySetInnerHTML={{ __html: inlineHtml(c) }} />;
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : b.type === "ul" ? (
                   <ul className="list-disc ps-6 space-y-1.5 my-3">
                     {b.items.map((it, j) => <li key={j} dangerouslySetInnerHTML={{ __html: inlineHtml(it) }} />)}

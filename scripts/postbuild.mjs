@@ -155,16 +155,52 @@ let template = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
   const m = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
   if (m) template = template.replace(m[0], () => `<style>${fs.readFileSync(path.join(DIST, m[1]), "utf8")}</style>`);
 }
+// صفحات React نفسها مرسومة إلى HTML (src/seo/prerender.tsx)
+const ssrFile = path.join(ROOT, "node_modules", ".cache-prerender.mjs");
+await build({
+  entryPoints: [path.join(ROOT, "src/seo/prerender.tsx")],
+  bundle: true,
+  format: "esm",
+  platform: "node",
+  // react-dom/server من نوع CommonJS ويحتاج require داخل حزمة ESM
+  banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
+  jsx: "automatic",
+  define: { "import.meta.env.DEV": "false" },
+  outfile: ssrFile,
+  logLevel: "silent",
+});
+const { renderPage } = await import(`${pathToFileURL(ssrFile).href}?v=${Date.now()}`);
+fs.rmSync(ssrFile, { force: true });
+
 const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const jsonLd = (r) => {
+  const name = r.lang === "en" ? config.siteNameEn : config.siteNameAr;
+  const alternateName = r.lang === "en" ? config.siteNameAr : config.siteNameEn;
   if (r.path === "/" || r.path === "/ar")
+    return [
+      { "@context": "https://schema.org", "@type": "WebSite", name, alternateName, url: urlOf(r.path), inLanguage: r.lang },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name,
+        alternateName,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/favicon.svg`,
+        email: config.contactEmail,
+        parentOrganization: { "@type": "Organization", name: "WASL", url: config.waslUrl },
+      },
+    ].map(ldScript).join("");
+  if (r.path.includes("/tools/"))
     return ldScript({
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: r.lang === "en" ? config.siteNameEn : config.siteNameAr,
-      alternateName: r.lang === "en" ? config.siteNameAr : config.siteNameEn,
+      "@type": "WebApplication",
+      name: r.title.split(" | ")[0],
+      description: r.description,
       url: urlOf(r.path),
       inLanguage: r.lang,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     });
   if (r.article)
     return articleJsonLd(r.article, SITE_URL, config.siteNameAr, SITE_URL + config.ogImage, r.articleLang).map(ldScript).join("");
@@ -184,6 +220,7 @@ function articleBody(a, lang = "ar") {
     (s) => `<li><a href="${s.url}" rel="noopener" target="_blank">${esc(en ? s.labelEn : s.label)}</a></li>`
   ).join("");
   return `<main style="max-width:760px;margin:40px auto;padding:0 16px;font-family:sans-serif;line-height:1.8">
+<style>table{border-collapse:collapse}th,td{border:1px solid #e2e8f0;padding:6px 10px;text-align:start}</style>
 <nav aria-label="breadcrumb"><a href="${en ? "/" : "/ar"}">${esc(en ? config.siteNameEn : config.siteNameAr)}</a> › <a href="${en ? "/blog" : "/ar/blog"}">${en ? "Blog" : "المدونة"}</a></nav>
 <article><h1>${esc(en ? a.titleEn : a.title)}</h1><p><time datetime="${a.date}">${a.date}</time> · ${esc(en ? a.categoryEn : a.category)}</p>
 <p><strong>${esc(en ? a.summaryEn : a.summary)}</strong></p>
@@ -224,14 +261,27 @@ function render(r, { noindex = false } = {}) {
   ]
     .map((x) => `<li><a href="${x.path}">${esc(x.title)}</a></li>`)
     .join("");
-  const body = r.article ? articleBody(r.article, r.articleLang) : `<main style="max-width:760px;margin:40px auto;padding:0 16px;font-family:sans-serif"><h1>${esc(
-    r.title
-  )}</h1><p>${esc(r.description)}</p><nav><ul>${links}</ul></nav></main>`;
+  const box = "max-width:760px;margin:40px auto;padding:0 16px;font-family:sans-serif";
+  const page = r.article ? null : renderPage(r.path);
+  const body = r.article
+    ? articleBody(r.article, r.articleLang)
+    : page
+      ? `<main>${page}</main><nav style="${box}"><ul>${links}</ul></nav>`
+      : `<main style="${box}"><h1>${esc(r.title)}</h1><p>${esc(r.description)}</p><nav><ul>${links}</ul></nav></main>`;
+  const en = r.lang === "en";
+  const family = [
+    [config.waslUrl, en ? "WASL Jobs" : "وصل للوظائف"],
+    ["https://tools.wasl-jobs.com/", en ? "WASL Career Tools" : "أدوات وصل المهنية"],
+    ["https://techfix.wasl-jobs.com/", en ? "TechFix AI — tech fixes &amp; guides" : "TechFix AI — حلول وشروحات تقنية"],
+  ]
+    .map(([href, text]) => `<a href="${href}">${text}</a>`)
+    .join(" · ");
+  const about = `<p style="max-width:760px;margin:0 auto;padding:0 16px;font-family:sans-serif">${en ? `${config.siteNameEn} is part of WASL` : `${config.siteNameAr} جزء من وصل (WASL)`}: ${family}</p>`;
 
   return template
     .replace(/<!-- seo:start[\s\S]*?<!-- seo:end -->/, head)
     .replace(/<html lang="[a-z]+" dir="[a-z]+">/, `<html lang="${r.lang}" dir="${r.lang === "en" ? "ltr" : "rtl"}">`)
-    .replace("<!--prerender-->", body + `<p style="max-width:760px;margin:0 auto;padding:0 16px;font-family:sans-serif"><a href="https://techfix.wasl-jobs.com/">${r.lang === "en" ? "TechFix AI — tech fixes &amp; guides" : "TechFix AI — حلول وشروحات تقنية"}</a></p>`);
+    .replace("<!--prerender-->", () => body + about);
 }
 
 let count = 0;

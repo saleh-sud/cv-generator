@@ -387,14 +387,12 @@ export default function Home({ isRtl, onNavigate }: HomeProps) {
                   <span className="text-sm sm:text-base pr-2">{isRtl ? item.qAr : item.qEn}</span>
                   <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transform transition-transform duration-200 ${isOpen ? "rotate-180 text-blue-500" : ""}`} />
                 </button>
-                {isOpen && (
-                  <div 
+                <div hidden={!isOpen} 
                     className="mt-2 p-4 bg-slate-50 rounded-2xl text-[13px] sm:text-sm text-slate-600 leading-relaxed text-right border border-slate-100"
                     style={{ direction: isRtl ? "rtl" : "ltr" }}
                   >
                     <p>{isRtl ? item.aAr : item.aEn}</p>
                   </div>
-                )}
               </div>
             );
           })}

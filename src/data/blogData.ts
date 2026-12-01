@@ -207,7 +207,7 @@ Disclosing a wage range or high-value benefits (e.g., comprehensive medical care
     titleEn: "What is the Real Distinction Between a CV and a Resume?",
     slug: "difference-between-cv-and-resume",
     summary: "هل يطلب منك صاحب العمل CV وتقوم بتقديم Resume؟ اعرف الفروق الأساسية في الطول والمحتوى والاستخدام الجغرافي المعترف به.",
-    summaryEn: "Understand the clear architectural disparities between a Curriculam Vitae (CV) and a traditional Resume. Detailed context about length, region, and purpose.",
+    summaryEn: "Understand the clear architectural disparities between a Curriculum Vitae (CV) and a traditional Resume. Detailed context about length, region, and purpose.",
     category: "ثقافة التوظيف",
     categoryEn: "Career Advice",
     readTime: "3 دقائق",
@@ -235,7 +235,7 @@ Disclosing a wage range or high-value benefits (e.g., comprehensive medical care
 | **التعديل** | ثابت وتتم إضافة الإنجازات الجديدة في آخره | متغير باستمرار ومصمم خصيصًا لكل وظيفة |`,
     contentEn: `The terms 'CV' and 'Resume' are often utilized interchangeably, yet they comprise functionally distinctive design elements, structural sizes, and geographical conventions.
 
- 1. Curriculam Vitae (CV)
+ 1. Curriculum Vitae (CV)
 Latin for 'course of life'. It represents an expansive record of all academic, professional and scientific achievements.
 - **Length:** Two pages to infinity (sometimes growing to 10+ pages for tenured university professors, scholars, and doctors).
 - **Core Content:** Exhaustive list of publications, doctoral theses, academic honors, professional fellowships, and educational milestones.

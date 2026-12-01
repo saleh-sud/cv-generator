@@ -267,11 +267,9 @@ ${cv.skills.join(" - ")}
                       <span>{faq.q}</span>
                       <span className="text-slate-400 font-bold">{isOpen ? "−" : "+"}</span>
                     </button>
-                    {isOpen && (
-                      <div className="p-4 bg-slate-50 border-t border-slate-105 text-xs md:text-sm text-slate-500 leading-relaxed text-right">
+                    <div hidden={!isOpen} className="p-4 bg-slate-50 border-t border-slate-105 text-xs md:text-sm text-slate-500 leading-relaxed text-right">
                         <p>{faq.a}</p>
                       </div>
-                    )}
                   </div>
                 );
               })}

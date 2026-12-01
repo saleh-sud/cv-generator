@@ -4,12 +4,14 @@ import type { BlogArticle } from "../types";
  * يحوّل نص المقال (الصيغة البسيطة المستخدمة في blogData) إلى كتل منظمة:
  *  - سطر يبدأ بمسافة أو "## " أو "1. " => عنوان فرعي (h2)
  *  - سطر يبدأ بـ "- " أو "* "        => عنصر قائمة
+ *  - أسطر تبدأ وتنتهي بـ "|"           => جدول (السطر الأول عناوين)
  *  - غير ذلك                          => فقرة
  * ويُستخدم في صفحة المقال (React) وفي ملفات HTML الثابتة (prerender) حتى يقرأ جوجل نفس المحتوى.
  */
 export type ArticleBlock =
   | { type: "h2"; text: string; id: string }
   | { type: "ul"; items: string[] }
+  | { type: "table"; rows: string[][] }
   | { type: "p"; text: string };
 
 const HEADING_MAX = 90;
@@ -17,10 +19,13 @@ const HEADING_MAX = 90;
 export function parseArticle(raw: string): ArticleBlock[] {
   const blocks: ArticleBlock[] = [];
   let list: string[] | null = null;
+  let table: string[][] | null = null;
   let n = 0;
   const flush = () => {
     if (list) blocks.push({ type: "ul", items: list });
+    if (table) blocks.push({ type: "table", rows: table });
     list = null;
+    table = null;
   };
 
   for (const line of raw.replace(/\r/g, "").split("\n")) {
@@ -29,6 +34,14 @@ export function parseArticle(raw: string): ArticleBlock[] {
       flush();
       continue;
     }
+    if (/^\|.*\|$/.test(t)) {
+      if (list) flush();
+      table ??= [];
+      // سطر الفاصل |---|:---| لا يُعرض
+      if (!/^[|\s:-]+$/.test(t)) table.push(t.slice(1, -1).split("|").map((c) => c.trim()));
+      continue;
+    }
+    if (table) flush();
     const bullet = t.match(/^[-*]\s+(.*)$/);
     if (bullet) {
       (list ??= []).push(bullet[1]);
@@ -60,7 +73,9 @@ export function blocksToHtml(blocks: ArticleBlock[]): string {
     .map((b) =>
       b.type === "h2"
         ? `<h2 id="${b.id}">${esc(b.text)}</h2>`
-        : b.type === "ul"
+        : b.type === "table"
+          ? `<table>${b.rows.map((r, i) => `<tr>${r.map((c) => (i ? `<td>${inlineHtml(c)}</td>` : `<th>${inlineHtml(c)}</th>`)).join("")}</tr>`).join("")}</table>`
+          : b.type === "ul"
           ? `<ul>${b.items.map((i) => `<li>${inlineHtml(i)}</li>`).join("")}</ul>`
           : `<p>${inlineHtml(b.text)}</p>`
     )
@@ -89,7 +104,8 @@ export const EXTERNAL_SOURCES: { label: string; labelEn: string; url: string }[]
 
 export function articleJsonLd(a: BlogArticle, siteUrl: string, siteName: string, image: string, lang: "ar" | "en" = "ar") {
   const en = lang === "en";
-  const url = `${siteUrl}${en ? "/en" : ""}/blog/${a.slug}`;
+  const base = en ? "" : "/ar";
+  const url = `${siteUrl}${base}/blog/${a.slug}`;
   return [
     {
       "@context": "https://schema.org",
@@ -112,8 +128,8 @@ export function articleJsonLd(a: BlogArticle, siteUrl: string, siteName: string,
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: siteName, item: `${siteUrl}/` },
-        { "@type": "ListItem", position: 2, name: en ? "Blog" : "المدونة", item: `${siteUrl}/blog` },
+        { "@type": "ListItem", position: 1, name: siteName, item: `${siteUrl}${base || "/"}` },
+        { "@type": "ListItem", position: 2, name: en ? "Blog" : "المدونة", item: `${siteUrl}${base}/blog` },
         { "@type": "ListItem", position: 3, name: en ? a.titleEn : a.title, item: url },
       ],
     },
