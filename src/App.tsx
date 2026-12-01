@@ -25,6 +25,13 @@ const normalizePath = (p: string) => {
   return clean === "" ? "/" : clean;
 };
 
+// The page pre-rendered at build time stays visible while its lazy chunk loads, instead of being replaced by "...".
+// Read once, before React takes over the root; it is our own build output.
+const firstPage = {
+  path: typeof window === "undefined" ? "" : normalizePath(window.location.pathname),
+  html: typeof document === "undefined" ? "" : document.querySelector("#root > main")?.innerHTML ?? "",
+};
+
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
     const path = normalizePath(window.location.pathname);
@@ -206,7 +213,15 @@ export default function App() {
 
       {/* Main core canvas layout */}
       <main className="flex-grow">
-        <Suspense fallback={<div className="py-24 text-center text-sm text-slate-500" style={{ minHeight: "100vh" }}>...</div>}>
+        <Suspense
+          fallback={
+            firstPage.html && firstPage.path === currentRoute ? (
+              <div style={{ minHeight: "100vh" }} dangerouslySetInnerHTML={{ __html: firstPage.html }} />
+            ) : (
+              <div className="py-24 text-center text-sm text-slate-500" style={{ minHeight: "100vh" }}>...</div>
+            )
+          }
+        >
           {renderActivePage()}
         </Suspense>
       </main>

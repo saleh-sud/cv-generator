@@ -3,6 +3,7 @@ import { Copy, Check, FileEdit, HelpCircle, Briefcase, Sparkles } from "lucide-r
 import { SEO_JOB_TEMPLATES } from "../data/seoTemplates";
 import { JobDescInput } from "../types";
 import AdSpace from "../components/AdSpace";
+import NextSteps from "../components/NextSteps";
 import { setSeo } from "../utils/seo";
 
 interface SeoJobPageProps {
@@ -276,6 +277,8 @@ ${skills.join(" - ")}
         </div>
 
       </div>
+
+      <NextSteps isRtl={isRtl} />
 
     </div>
   );

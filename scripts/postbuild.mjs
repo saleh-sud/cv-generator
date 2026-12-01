@@ -227,6 +227,7 @@ function articleBody(a, lang = "ar") {
 ${blocksToHtml(parseArticle(en ? a.contentEn : a.content))}
 <p><a href="${en ? "/tools/cv-generator-en" : "/tools/cv-generator-ar"}">${en ? "Build your CV for free" : "أنشئ سيرتك الذاتية مجاناً الآن"}</a></p>
 </article>
+<h2>${en ? "Your next step" : "خطوتك التالية"}</h2><ul><li><a href="https://wasl-jobs.com/jobs">${en ? "Find open jobs" : "ابحث عن وظيفة شاغرة"}</a></li><li><a href="https://tools.wasl-jobs.com/interview-questions/">${en ? "Interview questions and answers" : "أسئلة المقابلة وأجوبتها (بالإنجليزية)"}</a></li><li><a href="https://tools.wasl-jobs.com/cover-letter-generator/">${en ? "Write a cover letter" : "اكتب رسالة التغطية (بالإنجليزية)"}</a></li></ul>
 <h2>${en ? "Related articles" : "مقالات ذات صلة"}</h2><ul>${related}</ul>
 <h2>${en ? "Useful resources" : "مصادر مفيدة"}</h2><ul>${sources}</ul>
 </main>`;

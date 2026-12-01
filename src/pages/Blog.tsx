@@ -16,6 +16,7 @@ import type { BlogArticle } from "../types";
 const ARTICLE_FILES = import.meta.glob<{ default: Partial<BlogArticle> }>("../content/articles/*.json");
 import { hasEnglish } from "../seo/routes";
 import AdSpace from "../components/AdSpace";
+import NextSteps from "../components/NextSteps";
 import { setSeo, setJsonLd } from "../utils/seo";
 import { SITE } from "../config/site";
 import {
@@ -247,6 +248,8 @@ export default function Blog({
           </section>
 
         </article>
+
+        <NextSteps isRtl={isRtl} />
 
         <AdSpace type="native" isRtl={isRtl} />
 

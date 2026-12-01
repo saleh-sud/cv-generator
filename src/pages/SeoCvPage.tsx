@@ -3,6 +3,7 @@ import { ArrowRight, ArrowLeft, Copy, Check, FileEdit, HelpCircle, Lightbulb, Fi
 import { SEO_CV_TEMPLATES } from "../data/seoTemplates";
 import { CVData } from "../types";
 import AdSpace from "../components/AdSpace";
+import NextSteps from "../components/NextSteps";
 import { setSeo } from "../utils/seo";
 
 interface SeoCvPageProps {
@@ -308,6 +309,8 @@ ${cv.skills.join(" - ")}
         </div>
 
       </div>
+
+      <NextSteps isRtl={isRtl} />
 
     </div>
   );
