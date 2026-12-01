@@ -187,7 +187,7 @@ const jsonLd = (r) => {
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/favicon.svg`,
         email: config.contactEmail,
-        parentOrganization: { "@type": "Organization", name: "WASL", url: config.waslUrl },
+        parentOrganization: { "@type": "Organization", name: "WASL", url: config.waslUrl, sameAs: ['https://www.youtube.com/@wasljobs', 'https://www.tiktok.com/@wasl.jobs', 'https://www.facebook.com/profile.php?id=61594226740827'] },
       },
     ].map(ldScript).join("");
   if (r.path.includes("/tools/"))

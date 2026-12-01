@@ -1,0 +1,16 @@
+# JobTools (أدوات الوظائف)
+
+> Free CV and resume builder and job description generator in Arabic and English. No sign-up; drafts stay in the browser. Part of WASL.
+
+## Main pages
+- [English CV builder](https://cv.wasl-jobs.com/tools/cv-generator-en): PDF and Word
+- [Arabic CV builder](https://cv.wasl-jobs.com/tools/cv-generator-ar): منشئ السيرة الذاتية
+- [Job description generator](https://cv.wasl-jobs.com/tools/job-description-generator): English or Arabic
+- [Blog](https://cv.wasl-jobs.com/blog): CV and interview articles
+- [Arabic blog](https://cv.wasl-jobs.com/ar/blog): مقالات بالعربية
+- [Sitemap](https://cv.wasl-jobs.com/sitemap.xml): every page
+
+## Other WASL sites
+- [WASL Jobs](https://wasl-jobs.com/): job vacancies in Arab countries and international markets
+- [WASL Career Tools](https://tools.wasl-jobs.com/): take-home pay calculators, cover letters, interview questions
+- [TechFix AI](https://techfix.wasl-jobs.com/): tech troubleshooting guides
