@@ -45,7 +45,7 @@ export const ADS_CONFIG: Record<AdNetworkId, AdNetworkConfig> = {
       sidebar: hilltop("https://prizefamily.com/bvXpVns/d.Gylr0OYqW/cb/ze/m/9_upZ/UKl/kxPpTlcv2zN/jvkN4/MxjwkCtgNtz/Yn2ROpTGgTz/MrwF"),
       native: "",
     },
-    // Popunder / In-Page Push / Video Slider removed (not allowed next to Google AdSense).
+    // Popunder / In-Page Push / Video Slider removed.
     global: "",
   },
   aads: {
