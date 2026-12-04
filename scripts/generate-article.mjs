@@ -108,12 +108,16 @@ function nextTask() {
   return null;
 }
 
+// الخدمة المجانية تسمح برد واحد كل 45 ثانية لكل IP: ننتظر 46 ثانية بين الطلبات.
+let lastCall = 0;
 async function chat(messages, maxTokens = 2500) {
   let lastErr;
   for (const model of MODELS) {
-    for (let attempt = 1; attempt <= 4; attempt++) {
+    for (let attempt = 1; attempt <= 6; attempt++) {
       try {
-        await sleep(3000); // احترام حدود الاستخدام المجاني
+        const gap = lastCall + 46000 - Date.now();
+        if (gap > 0) await sleep(gap);
+        lastCall = Date.now();
         const res = await fetch(ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -129,7 +133,9 @@ async function chat(messages, maxTokens = 2500) {
       } catch (e) {
         lastErr = e;
         console.warn(`  ⚠ ${String(e.message).slice(0, 160)}`);
-        await sleep(8000 * attempt);
+        // حد الاستخدام أو انشغال الخدمة (402/429/503): ننتظر المدة التي تطلبها الخدمة ثم نعيد.
+        const after = /Retry after (\d+)s/i.exec(String(e.message));
+        await sleep(after ? (Number(after[1]) + 5) * 1000 : 8000 * attempt);
       }
     }
   }
