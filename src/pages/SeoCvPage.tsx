@@ -310,7 +310,7 @@ ${cv.skills.join(" - ")}
 
       </div>
 
-      <NextSteps isRtl={isRtl} />
+      <NextSteps isRtl={isRtl} slug={template.slug} />
 
     </div>
   );
