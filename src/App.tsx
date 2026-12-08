@@ -3,7 +3,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import GlobalAds from "./components/GlobalAds";
 import { SiteAd } from "./components/AdSpace";
-import CookieConsent from "./components/CookieConsent";
+// Cookie banner removed on the owner's request (2026-12-08); the component file is kept.
 import Home from "./pages/Home";
 import { CVData, JobDescInput } from "./types";
 import { AlertCircle } from "lucide-react";
@@ -227,7 +227,6 @@ export default function App() {
       </main>
       <SiteAd />
       <GlobalAds />
-      <CookieConsent isRtl={isRtl} onNavigate={handleNavigate} />
 
       {/* Universal footer links */}
       <Footer isRtl={isRtl} onNavigate={handleNavigate} />

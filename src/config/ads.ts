@@ -35,7 +35,7 @@ const AADS_UNIT = `<iframe data-aa='2463568' src='https://acceptable.a-ads.com/2
 export const ADS_CONFIG: Record<AdNetworkId, AdNetworkConfig> = {
   hilltopads: {
     label: "HilltopAds",
-    enabled: true,
+    enabled: false, // PAUSED 2026-12-08 on the owner's request. Set back to true to show HilltopAds again (codes below are kept).
     slots: {
       top: "",
       // 300x100 zone 7669861, site cv.wasl-jobs.com
