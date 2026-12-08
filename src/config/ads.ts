@@ -48,15 +48,15 @@ const AADS_STICKY = `<style>
 .aads-st-foot>div{position:relative;width:100%;max-width:728px;margin:0 auto}
 @media (max-width:600px){.aads-st-foot iframe{height:60px!important}}
 .aads-st-foot label{right:12px;top:-26px}
-.aads-st-side{top:50%;transform:translateY(-50%);width:160px;height:600px;display:none}
+.aads-st-side{top:50%;transform:translateY(-50%);width:120px;height:600px;display:none}
 .aads-st-side label{top:-26px;right:0}
 .aads-st-left{left:8px}.aads-st-right{right:8px}
 @media (min-width:1500px){.aads-st-side{display:block}}
 @media print{.aads-st{display:none!important}}
 </style>
 <div class="aads-st aads-st-foot"><input type="checkbox" id="aads-x-foot" hidden autocomplete="off"><div><label for="aads-x-foot" aria-label="Close ad">&#10005;</label>${aadsFrame("100%", "90px")}</div></div>
-<div class="aads-st aads-st-side aads-st-left"><input type="checkbox" id="aads-x-left" hidden autocomplete="off"><div style="position:relative;width:160px;height:600px"><label for="aads-x-left" aria-label="Close ad">&#10005;</label>${aadsFrame("160px", "600px")}</div></div>
-<div class="aads-st aads-st-side aads-st-right"><input type="checkbox" id="aads-x-right" hidden autocomplete="off"><div style="position:relative;width:160px;height:600px"><label for="aads-x-right" aria-label="Close ad">&#10005;</label>${aadsFrame("160px", "600px")}</div></div>`;
+<div class="aads-st aads-st-side aads-st-left"><input type="checkbox" id="aads-x-left" hidden autocomplete="off"><div style="position:relative;width:120px;height:600px"><label for="aads-x-left" aria-label="Close ad">&#10005;</label>${aadsFrame("120px", "600px")}</div></div>
+<div class="aads-st aads-st-side aads-st-right"><input type="checkbox" id="aads-x-right" hidden autocomplete="off"><div style="position:relative;width:120px;height:600px"><label for="aads-x-right" aria-label="Close ad">&#10005;</label>${aadsFrame("120px", "600px")}</div></div>`;
 
 export const ADS_CONFIG: Record<AdNetworkId, AdNetworkConfig> = {
   hilltopads: {
