@@ -700,5 +700,18 @@
     "readTime": "6 دقائق",
     "date": "2026-12-08",
     "hasEn": true
+  },
+  {
+    "id": "g-interview-questions-software-developer",
+    "slug": "interview-questions-software-developer",
+    "title": "أسئلة مقابلة المبرمج ومطور البرمجيات وأجوبتها العملية",
+    "titleEn": "Software Developer Interview Questions and Practical Answers",
+    "summary": "تعرّف إلى أبرز أسئلة مقابلة المبرمج ومطور البرمجيات، مع إجابات عملية ونصائح للتحضير وعرض الخبرات التقنية بثقة في سوق العمل العربي والخليجي.",
+    "summaryEn": "Explore key software developer interview questions, practical sample answers, and preparation tips to present your technical experience with confidence.",
+    "category": "التوظيف والتقنية",
+    "categoryEn": "Careers and Technology",
+    "readTime": "6 دقائق",
+    "date": "2026-12-09",
+    "hasEn": true
   }
 ]
