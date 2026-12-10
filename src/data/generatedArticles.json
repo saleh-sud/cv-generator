@@ -739,5 +739,18 @@
     "readTime": "6 دقائق",
     "date": "2026-12-10",
     "hasEn": true
+  },
+  {
+    "id": "g-reduce-cv-pdf-size",
+    "slug": "reduce-cv-pdf-size",
+    "title": "كيف تصغر حجم ملف السيرة الذاتية PDF قبل رفعه بسهولة؟",
+    "titleEn": "How to Easily Reduce Your PDF Résumé File Size Before Uploading",
+    "summary": "تعرّف إلى طرق تصغير حجم ملف السيرة الذاتية PDF قبل رفعه، من ضغط الصور إلى أدوات الملفات، مع الحفاظ على وضوح النص والتنسيق وحماية بياناتك.",
+    "summaryEn": "Learn how to shrink your PDF résumé before uploading it, from compressing images to using file tools, while preserving readable text, formatting, and privacy.",
+    "category": "السيرة الذاتية",
+    "categoryEn": "Résumés",
+    "readTime": "7 دقائق",
+    "date": "2026-12-10",
+    "hasEn": true
   }
 ]
