@@ -978,6 +978,7 @@ Compiled and styled via JobTools Professional Portal.
 
       {/* Suggested Inline content ad space */}
       <AdSpace type="content" isRtl={isRtl} />
+      <AdSpace type="native" isRtl={isRtl} />
 
       {/* Quick Helpful Advisory Guidelines */}
       <section className="mt-12 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8">

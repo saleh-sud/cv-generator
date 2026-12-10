@@ -429,6 +429,7 @@ ${cv.certifications.join(" - ")}
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12" style={{ direction: "rtl" }}>
+      <AdSpace type="top" isRtl={true} />
       
       {/* Dynamic Native Print CSS to avoid print layouts displaying Navbars and Form fields */}
       <style>{`
@@ -1716,6 +1717,8 @@ ${cv.certifications.join(" - ")}
         </div>
       )}
 
+      <AdSpace type="content" isRtl={true} />
+      <AdSpace type="native" isRtl={true} />
     </div>
   );
 }

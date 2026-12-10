@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { L } from "../utils/lang";
+import AdSpace from "../components/AdSpace";
 import { SITE } from "../config/site";
 import { Mail, Shield, FileSpreadsheet, Info, Check, Send, Sparkles } from "lucide-react";
 
@@ -31,6 +32,7 @@ export default function Legal({ pageType, isRtl, onNavigate }: LegalProps) {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12" style={{ direction: isRtl ? "rtl" : "ltr" }}>
+      <AdSpace type="top" isRtl={isRtl} />
       
       {/* Dynamic Render according to pageType */}
       {pageType === "privacy" && (
@@ -329,6 +331,8 @@ export default function Legal({ pageType, isRtl, onNavigate }: LegalProps) {
         </div>
       )}
 
+      <AdSpace type="content" isRtl={isRtl} />
+      <AdSpace type="native" isRtl={isRtl} />
     </div>
   );
 }
