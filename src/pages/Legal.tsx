@@ -74,8 +74,8 @@ export default function Legal({ pageType, isRtl, onNavigate }: LegalProps) {
             </h3>
             <p>
               {isRtl
-                ? "يعرض الموقع إعلانات عبر شبكات إعلانية خارجية، وقد تشمل HilltopAds وA-ADS. قد تستخدم هذه الشبكات ملفات تعريف الارتباط (Cookies) أو معرّفات مشابهة لعرض إعلانات وقياس أدائها وتقليل التكرار. هذه الجهات لها سياسات خصوصية مستقلة، ولا نملك التحكم في ما تجمعه. يمكنك حذف ملفات تعريف الارتباط أو حظرها من إعدادات متصفحك، أو استخدام إضافات حظر الإعلانات، وسيبقى الموقع يعمل."
-                : "This site shows ads served by third-party ad networks, which may include HilltopAds and A-ADS. These networks may use cookies or similar identifiers to serve and measure ads and limit repetition. They operate under their own privacy policies and we do not control what they collect. You can delete or block cookies in your browser settings or use an ad blocker; the tools will keep working."}
+                ? "يعرض الموقع إعلانات عبر شبكات إعلانية خارجية، وقد تشمل HilltopAds. قد تستخدم هذه الشبكات ملفات تعريف الارتباط (Cookies) أو معرّفات مشابهة لعرض إعلانات وقياس أدائها وتقليل التكرار. هذه الجهات لها سياسات خصوصية مستقلة، ولا نملك التحكم في ما تجمعه. يمكنك حذف ملفات تعريف الارتباط أو حظرها من إعدادات متصفحك، أو استخدام إضافات حظر الإعلانات، وسيبقى الموقع يعمل."
+                : "This site shows ads served by third-party ad networks, which may include HilltopAds. These networks may use cookies or similar identifiers to serve and measure ads and limit repetition. They operate under their own privacy policies and we do not control what they collect. You can delete or block cookies in your browser settings or use an ad blocker; the tools will keep working."}
             </p>
 
             <h3 className="text-slate-900 font-extrabold text-base pt-3 border-b border-slate-50 pb-1 flex items-center gap-1.5">

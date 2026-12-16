@@ -61,7 +61,7 @@ const AADS_STICKY = `<style>
 export const ADS_CONFIG: Record<AdNetworkId, AdNetworkConfig> = {
   hilltopads: {
     label: "HilltopAds",
-    enabled: false, // PAUSED 2026-12-08 on the owner's request. Set back to true to show HilltopAds again (codes below are kept).
+    enabled: true, // Back on 2026-12-16 (owner's request): HilltopAds only.
     slots: {
       top: "",
       // 300x100 zone 7669861, site cv.wasl-jobs.com
@@ -71,12 +71,16 @@ export const ADS_CONFIG: Record<AdNetworkId, AdNetworkConfig> = {
       sidebar: hilltop("https://prizefamily.com/bvXpVns/d.Gylr0OYqW/cb/ze/m/9_upZ/UKl/kxPpTlcv2zN/jvkN4/MxjwkCtgNtz/Yn2ROpTGgTz/MrwF"),
       native: "",
     },
-    // Popunder / In-Page Push / Video Slider removed.
-    global: "",
+    // HilltopAds formats for cv.wasl-jobs.com (site 933070), created 2026-12-16: Popunder 7738933, In-Page Push 7738941, Video Slider 7738969.
+    global: [
+      hilltop("//enchantingboss.com/c.DP9S6Ebz2h5olBS/WvQ/9/NtzPcLzyOYD/k/zyMKy/0J3-N/zjMW4zOZTBMi3V"),
+      hilltop("//unfoldedtrade.com/bdX/V/s.dKGzlU0AYfWycP/WeMmA9quJZbUKlBkJPPTBch3HMhz/gd5zNLDoEst/NrzjcKzSOwD/kT0-NTQA"),
+      hilltop("//unfoldedtrade.com/b/XBVRsyd.G/lq0AYzW/cf/be/mQ9uu/ZJU/lxkePlT/c/3OM/zdgR5GNUj/kLt/N/zzcQz/OqDUkp3qM/wn"),
+    ].join(""),
   },
   aads: {
     label: "A-ADS",
-    enabled: true,
+    enabled: false, // Stopped 2026-12-16 (owner's request). Codes kept below.
     slots: {
       top: AADS_UNIT,
       mobile: AADS_UNIT,
