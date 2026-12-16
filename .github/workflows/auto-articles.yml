@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: articles
@@ -31,6 +32,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
+      # Free AI through the WASL article Worker (Cloudflare Workers AI); the run proves itself with its GitHub OIDC token.
+      LLM_ENDPOINT: https://wasl-article-ai.hadisaleh873.workers.dev/v1/chat/completions
+      LLM_MODELS: workers-ai
+      LLM_OIDC_AUDIENCE: wasl-article-ai
+      LLM_GAP_MS: "3000"
       HAS_FIREBASE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JOBTOOLS_CV_GENERATOR != '' }}
     steps:
       - uses: actions/checkout@v5

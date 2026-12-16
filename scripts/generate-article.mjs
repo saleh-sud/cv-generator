@@ -109,18 +109,31 @@ function nextTask() {
 }
 
 // الخدمة المجانية تسمح برد واحد كل 45 ثانية لكل IP: ننتظر 46 ثانية بين الطلبات.
+// Optional authenticated endpoint (LLM_OIDC_AUDIENCE): the WASL article AI Worker checks a GitHub Actions OIDC token, fetched fresh for each call.
+async function llmHeaders() {
+  const h = { 'Content-Type': 'application/json', Accept: 'application/json' };
+  const aud = process.env.LLM_OIDC_AUDIENCE, u = process.env.ACTIONS_ID_TOKEN_REQUEST_URL, t = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+  if (aud && u && t) {
+    const r = await fetch(`${u}&audience=${encodeURIComponent(aud)}`, { headers: { Authorization: `bearer ${t}` } });
+    if (!r.ok) throw new Error(`OIDC token HTTP ${r.status}`);
+    h.Authorization = `Bearer ${(await r.json()).value}`;
+  }
+  return h;
+}
+const LLM_GAP_MS = Number(process.env.LLM_GAP_MS || 46000);
+
 let lastCall = 0;
 async function chat(messages, maxTokens = 2500) {
   let lastErr;
   for (const model of MODELS) {
     for (let attempt = 1; attempt <= 6; attempt++) {
       try {
-        const gap = lastCall + 46000 - Date.now();
+        const gap = lastCall + LLM_GAP_MS - Date.now();
         if (gap > 0) await sleep(gap);
         lastCall = Date.now();
         const res = await fetch(ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          headers: await llmHeaders(),
           body: JSON.stringify({ model, seed: Math.floor(Math.random() * 1e9),
             // في إعادة المحاولة يتغير الطلب قليلاً، وإلا تعيد الخدمة الرد المخزّن نفسه (المقطوع) كل مرة.
             messages: attempt > 1 || lastErr ? [...messages, { role: "user", content: `Reply with complete, valid and short JSON only (attempt ${attempt}, ${Date.now()}).` }] : messages,
