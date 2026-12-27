@@ -1103,5 +1103,18 @@
     "readTime": "6 دقائق",
     "date": "2026-12-26",
     "hasEn": true
+  },
+  {
+    "id": "g-freelancing-guide-arab",
+    "slug": "freelancing-guide-arab",
+    "title": "دليل العمل الحر للمستقلين العرب: خطوات للنجاح وإدارة المشاريع",
+    "titleEn": "Freelance Guide for Arab Freelancers: Steps to Success and Project Management",
+    "summary": "اكتشف في هذا الدليل الشامل كيفية بدء عملك الحر، اختيار المنصات المناسبة، تسعير الخدمات، إدارة الوقت وبناء سمعة قوية في السوق العربي. وتعلم التفاوض.",
+    "summaryEn": "Discover how to launch your freelance career, pick the right platforms, price services wisely, manage time, build reputation in the Arab market, and negotiate.",
+    "category": "عمل حر",
+    "categoryEn": "Freelancing",
+    "readTime": "7 دقائق",
+    "date": "2026-12-27",
+    "hasEn": true
   }
 ]
