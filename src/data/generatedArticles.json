@@ -1220,5 +1220,18 @@
     "readTime": "6 دقائق",
     "date": "2026-12-31",
     "hasEn": true
+  },
+  {
+    "id": "g-job-offer-evaluation",
+    "slug": "job-offer-evaluation",
+    "title": "كيف تقيم عرض العمل بدقة قبل القبول: دليل شامل للمتقدمين",
+    "titleEn": "How to Accurately Evaluate a Job Offer Before Accepting: A Comprehensive Guide for Candidates",
+    "summary": "قبل قبول أي عرض عمل، تحقق من التفاصيل المالية، المهام، الثقافة، فرص النمو، وموقع الشركة لضمان توافقه مع طموحاتك وتفضيلاتك المهنية وتضمن استقرارك الوظيفي.",
+    "summaryEn": "Before accepting a job offer, review salary, benefits, duties, culture, advancement, and location to ensure it matches your career goals and offers stability.",
+    "category": "توظيف",
+    "categoryEn": "Employment",
+    "readTime": "7 دقائق",
+    "date": "2027-01-01",
+    "hasEn": true
   }
 ]
