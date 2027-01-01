@@ -1233,5 +1233,18 @@
     "readTime": "7 دقائق",
     "date": "2027-01-01",
     "hasEn": true
+  },
+  {
+    "id": "g-work-from-home-productivity",
+    "slug": "work-from-home-productivity",
+    "title": "كيف تزيد الإنتاجية أثناء العمل من المنزل في 7 خطوات فعّالة",
+    "titleEn": "How to Boost Productivity While Working from Home in 7 Effective Steps",
+    "summary": "اكتشف أفضل التقنيات والنصائح لزيادة الإنتاجية أثناء العمل من المنزل، من تنظيم الوقت إلى تحسين بيئة العمل، لتضمن إنجاز مهامك بفعالية دون إهدار وقتك.",
+    "summaryEn": "Discover techniques to boost productivity while working from home— from time management to optimizing workspace— finish tasks efficiently without wasting time.",
+    "category": "العمل عن بُعد",
+    "categoryEn": "Remote Work",
+    "readTime": "6 دقائق",
+    "date": "2027-01-01",
+    "hasEn": true
   }
 ]
