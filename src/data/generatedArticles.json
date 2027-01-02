@@ -1259,5 +1259,18 @@
     "readTime": "6 دقائق",
     "date": "2027-01-02",
     "hasEn": true
+  },
+  {
+    "id": "g-chatgpt-for-cv",
+    "slug": "chatgpt-for-cv",
+    "title": "الذكاء الاصطناعي: كيف تحسّن سيرتك الذاتية بأمان وتلفت الانتباه",
+    "titleEn": "Artificial Intelligence: How to Safely Enhance Your Resume and Grab Attention",
+    "summary": "استفد من تقنيات الذكاء الاصطناعي بأمان لتقوية سيرتك الذاتية، من اختيار الكلمات إلى تنسيق التصميم، وتجنّب الأخطاء الشائعة لضمان جذب أصحاب العمل.",
+    "summaryEn": "Leverage AI tools safely to boost your resume—from smart keyword selection and automated design formatting to avoiding common pitfalls—ensuring you capture recruiters’ interest.",
+    "category": "تطوير مهني",
+    "categoryEn": "Professional Development",
+    "readTime": "7 دقائق",
+    "date": "2027-01-02",
+    "hasEn": true
   }
 ]
